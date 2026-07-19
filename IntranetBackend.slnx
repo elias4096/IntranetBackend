@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="IntranetBackend.Tests/IntranetBackend.Tests.csproj" />
+  <Project Path="IntranetBackend/IntranetBackend.csproj" />
+</Solution>
