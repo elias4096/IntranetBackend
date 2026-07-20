@@ -16,14 +16,14 @@ public class UserController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<List<UserResponse>> GetUsers()
+    public async Task<ActionResult<List<UserResponse>>> GetUsers()
     {
-        return Ok(_userService.GetAll());
+        return Ok(await _userService.GetAllAsync());
     }
 
     [HttpPost]
-    public ActionResult<UserResponse> CreateUser(CreateUserRequest request)
+    public async Task<ActionResult<UserResponse>> CreateUser(CreateUserRequest request)
     {
-        return Created("", _userService.Create(request));
+        return Created("", await _userService.CreateAsync(request));
     }
 }

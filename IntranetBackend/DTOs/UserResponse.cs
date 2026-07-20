@@ -1,3 +1,3 @@
 namespace IntranetBackend.DTOs;
 
-public record UserResponse(string DisplayName = "", string Email = "");
+public record UserResponse(Guid Id, string DisplayName = "", string Email = "");

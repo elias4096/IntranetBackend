@@ -1,21 +1,29 @@
+using IntranetBackend.Data;
 using IntranetBackend.DTOs;
 using IntranetBackend.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace IntranetBackend.Services;
 
 public class UserService
 {
-    private static readonly List<User> _users = [];
+    private readonly AppDbContext _db;
 
-    public List<UserResponse> GetAll()
+    public UserService(AppDbContext db)
     {
-        return _users.Select(x => new UserResponse(x.DisplayName, x.Email)).ToList();
+        _db = db;
     }
 
-    public UserResponse Create(CreateUserRequest request)
+    public async Task<List<UserResponse>> GetAllAsync()
+    {
+        return await _db.Users.Select(x => new UserResponse(x.Id, x.DisplayName, x.Email)).ToListAsync();
+    }
+
+    public async Task<UserResponse> CreateAsync(CreateUserRequest request)
     {
         User user = new User(Guid.NewGuid(), request.DisplayName, request.Email);
-        _users.Add(user);
-        return new UserResponse(user.DisplayName, user.Email);
+        _db.Users.Add(user);
+        await _db.SaveChangesAsync();
+        return new UserResponse(user.Id, user.DisplayName, user.Email);
     }
 }

@@ -1,14 +1,24 @@
+using IntranetBackend.Data;
 using IntranetBackend.Services;
+using Microsoft.EntityFrameworkCore;
+
+/*
+docker compose up -d
+
+dotnet ef migrations add [migration_name]
+dotnet ef database update
+*/
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Database"));
+});
 
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<UserService>();
-
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
@@ -17,8 +27,6 @@ app.MapControllers();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    // http://localhost:5106/openapi/v1.json
-    app.MapOpenApi();
 }
 
 app.Run();
