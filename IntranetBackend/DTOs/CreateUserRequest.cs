@@ -1,3 +1,3 @@
 namespace IntranetBackend.DTOs;
 
-public record CreateUserRequest(string DisplayName = "", string Email = "");
+public record CreateUserRequest(string Email = "", string DisplayName = "");

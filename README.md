@@ -3,7 +3,6 @@
 ## Todo
 
 - Entity Framework Core (PostgreSQL)
-- GlobalExceptionHandler
 - Docker
 - Testcontainers
 - Structured logging with Serilog
